@@ -112,8 +112,9 @@ public class BaseTest {
 
             // Construct Hub URL safely using subdomain property (defaults to hub-cloud)
             String hubSubdomain = prop.getProperty("bs.hubSubdomain", "hub-cloud");
-            String hubUrl = "https://" + hubSubdomain + ".browserstack.com" + "/wd/hub";
-            URI hubUri = new URI(hubUrl);
+            String fullHubUrl = "https://" + hubSubdomain + "://";
+            URI hubUri = new URI(fullHubUrl);
+
 
             AppiumDriver remoteDriver = platformName.equalsIgnoreCase("iOS")
                     ? new IOSDriver(hubUri.toURL(), caps)
