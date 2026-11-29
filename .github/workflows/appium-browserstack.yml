@@ -28,7 +28,7 @@ jobs:
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
           if [ -f "src/test/resources/apps/General-Store.apk" ]; then
-            ANDROID_RES=$(curl -s -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
+            ANDROID_RES=$(curl --http1.1 -s -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
               -X POST "https://browserstack.com" \
               -F "file=@src/test/resources/apps/General-Store.apk")
             ANDROID_APP_URL=$(echo "$ANDROID_RES" | jq -r '.app_url')
