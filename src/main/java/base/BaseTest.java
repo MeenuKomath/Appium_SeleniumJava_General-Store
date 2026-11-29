@@ -110,11 +110,10 @@ public class BaseTest {
             bstackOptions.put("networkLogs", true);
             caps.setCapability("bstack:options", bstackOptions);
 
-            // Construct Hub URL safely using subdomain property (defaults to hub-cloud)
             String hubSubdomain = prop.getProperty("bs.hubSubdomain", "hub-cloud");
-            String fullHubUrl = "https://" + hubSubdomain + "://";
+            String bsDomain = "browserstack.com";
+            String fullHubUrl = "https://" + hubSubdomain + "." + bsDomain + "/wd/hub";
             URI hubUri = new URI(fullHubUrl);
-
 
             AppiumDriver remoteDriver = platformName.equalsIgnoreCase("iOS")
                     ? new IOSDriver(hubUri.toURL(), caps)
