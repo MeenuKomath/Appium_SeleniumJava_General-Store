@@ -3,13 +3,16 @@
     BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
     BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
   run: |
+    BS_HOST="api-cloud.browserstack.com"
+    BS_UPLOAD_ENDPOINT="https://${BS_HOST}/app-automate/upload"
+
     if [ -f "src/test/resources/apps/General-Store.apk" ]; then
       ANDROID_RES=$(curl --http1.1 -s -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
-        -X POST "https://browserstack.com" \
+        -X POST "$BS_UPLOAD_ENDPOINT" \
         -F "file=@src/test/resources/apps/General-Store.apk")
       echo "Upload Response: $ANDROID_RES"
       ANDROID_APP_URL=$(echo "$ANDROID_RES" | jq -r '.app_url')
-    
+
       if [ "$ANDROID_APP_URL" == "null" ] || [ -z "$ANDROID_APP_URL" ]; then
         echo "Android upload failed!"
         exit 1
