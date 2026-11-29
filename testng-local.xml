@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="GeneralStore Local Android Suite">
+    <listeners>
+        <listener class-name="utils.Listeners"/>
+    </listeners>
+
+    <test name="Local Emulator - Medium Phone">
+        <parameter name="platformName" value="Android"/>
+        <parameter name="deviceName" value="Medium_Phone"/>
+        <parameter name="platformVersion" value="15.0"/>
+        <classes>
+            <class name="tests.FormSmokeTest"/>
+        </classes>
+    </test>
+</suite>

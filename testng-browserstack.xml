@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="GeneralStore BrowserStack Parallel Suite" parallel="tests" thread-count="2">
+    <listeners>
+        <listener class-name="utils.Listeners"/>
+    </listeners>
+
+    <test name="Android - Google Pixel 8 (OS 14)">
+        <parameter name="platformName" value="Android"/>
+        <parameter name="deviceName" value="Google Pixel 8"/>
+        <parameter name="platformVersion" value="14.0"/>
+        <classes>
+            <class name="tests.FormSmokeTest"/>
+        </classes>
+    </test>
+
+    <test name="Android - Samsung Galaxy S24 (OS 14)">
+        <parameter name="platformName" value="Android"/>
+        <parameter name="deviceName" value="Samsung Galaxy S24"/>
+        <parameter name="platformVersion" value="14.0"/>
+        <classes>
+            <class name="tests.FormSmokeTest"/>
+        </classes>
+    </test>
+
+</suite>

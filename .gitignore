@@ -1,0 +1,28 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+
+
+### VS Code ###
+.vscode/
+
+
+# Local BrowserStack runner with credentials
+run-browserstack.ps1
+
+# Build, Logs, and Reports
+reports/
+logs/
+*.log

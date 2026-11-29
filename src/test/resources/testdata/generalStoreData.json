@@ -1,0 +1,34 @@
+{
+  "negativeFormTests": [
+    {
+      "country": "Argentina",
+      "name": "",
+      "gender": "female",
+      "expectedError": "Please enter your name"
+    },
+    {
+      "country": "Australia",
+      "name": "",
+      "gender": "male",
+      "expectedError": "Please enter your name"
+    }
+  ],
+  "positivePurchaseTests": [
+    {
+      "country": "Argentina",
+      "name": "Meenu Komath",
+      "gender": "female",
+      "products": ["Air Jordan 4 Retro", "Air Jordan 1 Mid SE"]
+    }
+  ],
+  "hybridCheckoutTests": [
+    {
+      "country": "Australia",
+      "name": "Josna Basil",
+      "gender": "female",
+      "product": "Air Jordan 4 Retro",
+      "expectedTermsTitle": "Terms Of Conditions",
+      "searchQuery": "Appium Hybrid Framework"
+    }
+  ]
+}
